@@ -1,0 +1,9 @@
+name = "spaceclient-badges"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Created with:  wrangler kv namespace create USERS
+# Paste the id you get back here.
+[[kv_namespaces]]
+binding = "USERS"
+id = "PUT-YOUR-KV-NAMESPACE-ID-HERE"
