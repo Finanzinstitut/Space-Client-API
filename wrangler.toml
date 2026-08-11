@@ -6,4 +6,4 @@ compatibility_date = "2025-01-01"
 # Paste the id you get back here.
 [[kv_namespaces]]
 binding = "USERS"
-id = "PUT-YOUR-KV-NAMESPACE-ID-HERE"
+id = "fdaa0879981d481592b3411762744d6b"
