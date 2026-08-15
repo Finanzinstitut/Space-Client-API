@@ -18,6 +18,46 @@ startup, and asks that service who else is registered. This is that service.
 | `GET` | `/users` | every registered UUID |
 | `GET` | `/users?since=<iso8601>` | only accounts seen since that time |
 | `GET` | `/health` | uptime check |
+| `GET` | `/shop` | balance, catalogue and what is worn |
+| `POST` | `/shop/buy` | `{ item }` — buys an item |
+| `POST` | `/shop/equip` | `{ item }` — wears it, or takes it off when empty |
+| `POST` | `/shop/worn` | `{ uuids }` — what a list of players is wearing |
+| `POST` | `/shop/grant` | adds points; admin secret required |
+
+## Galaxy Points
+
+Balances, the catalogue and ownership all live here rather than in the client,
+and that is the whole point of the design. A balance in a config file is a
+number its owner can edit — fine for a cosmetic badge, not fine once points cost
+money.
+
+Three consequences worth stating plainly:
+
+- **Prices come from the catalogue on this side.** A client that sends its own
+  price changes nothing, because the price in the request is never read.
+- **Requests are authenticated with the Minecraft session token**, not a uuid in
+  the body. The token is handed to Mojang, which answers whose it is. Without
+  that step anyone could spend anyone else's points by sending their uuid.
+- **Points are only ever added through `/shop/grant`**, behind a secret set with
+  `wrangler secret put ADMIN_SECRET`. Nothing the game can reach adds points.
+
+Shop accounts are stored without an expiry, unlike badge entries: a balance
+somebody paid for must not quietly disappear after a month of not playing.
+
+### Before taking real money
+
+The grant endpoint is where a payment provider's webhook will eventually call,
+after it has confirmed the money arrived. That part is deliberately not built
+yet, because the code is the small half of it. The other half:
+
+- A payment provider account, which generally means being of age and giving
+  identifying or business details.
+- Selling digital goods to consumers brings tax and consumer law obligations —
+  VAT, an imprint, a right of withdrawal in the EU. Worth asking someone
+  qualified about, rather than guessing.
+- Mojang's commercial usage guidelines apply to anything sold around Minecraft.
+  Other clients sell cosmetics, so it is evidently workable, but read the
+  current rules before taking money rather than after.
 
 ## Setup
 
